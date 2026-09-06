@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Tarz design tokens.
+   Semantic names stay constant across themes (ink = page background,
+   bone = primary text); values flip via [data-theme].
+------------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --c-ink: #14110d;
+  --c-surface: #1e1912;
+  --c-surface-2: #241e16;
+  --c-line: #33291e;
+  --c-gold: #c2a278;
+  --c-gold-bright: #d9bd91;
+  --c-bone: #f3efe6;
+  --c-bone-dim: #b9b2a6;
+}
+
+[data-theme="light"] {
+  --c-ink: #f4f0e7;
+  --c-surface: #ece6d9;
+  --c-surface-2: #e4ddcd;
+  --c-line: #d8cfba;
+  --c-gold: #97794c;
+  --c-gold-bright: #b08d5f;
+  --c-bone: #1a150f;
+  --c-bone-dim: #5f5749;
+}
+
+@theme inline {
+  --color-ink: var(--c-ink);
+  --color-surface: var(--c-surface);
+  --color-surface-2: var(--c-surface-2);
+  --color-line: var(--c-line);
+  --color-gold: var(--c-gold);
+  --color-gold-bright: var(--c-gold-bright);
+  --color-bone: var(--c-bone);
+  --color-bone-dim: var(--c-bone-dim);
+
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--c-ink);
+  color: var(--c-bone);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+::selection {
+  background: var(--c-gold);
+  color: var(--c-ink);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 26s linear infinite;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--c-gold);
+  outline-offset: 3px;
+}
+
+/* slim scrollbars for filter rails / long lists */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--c-line);
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
